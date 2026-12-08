@@ -53,8 +53,10 @@ checksum:
   name_template: "checksums.txt"
 
 changelog:
-  # Release notes come from CHANGELOG.md; see the release workflow.
-  disable: true
+  # The release workflow passes the tag's CHANGELOG.md section with
+  # --release-notes, which replaces the generated changelog. Disabling the
+  # changelog would drop those notes too.
+  use: git
 
 release:
   prerelease: auto
