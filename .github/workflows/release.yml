@@ -35,7 +35,7 @@ jobs:
             echo "CHANGELOG.md has no section for [$version]" >&2
             exit 1
           fi
-      - uses: goreleaser/goreleaser-action@v6
+      - uses: goreleaser/goreleaser-action@v7
         with:
           version: "~> v2"
           args: release --config .goreleaser-plugin.yaml --clean --release-notes ${{ runner.temp }}/notes.md
