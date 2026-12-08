@@ -1,0 +1,84 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "locations.miloapis.com/v1alpha1",
+   "kind": "Location",
+   "metadata": {
+    "name": "us-central-1",
+    "uid": "d53b89a1-0323-4fe1-a63e-3469ee086027",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com"
+    }
+   },
+   "spec": {
+    "coordinates": {
+     "latitude": "32.7767",
+     "longitude": "-96.7970"
+    },
+    "locationClassRef": {
+     "name": "datum-managed"
+    },
+    "topology": {
+     "topology.datum.net/city": "Dallas",
+     "topology.datum.net/city-code": "DFW",
+     "topology.datum.net/country": "United States",
+     "topology.datum.net/country-code": "US",
+     "topology.datum.net/province": "Texas",
+     "topology.datum.net/province-code": "US-TX",
+     "topology.datum.net/region": "us-central-1",
+     "topology.datum.net/timezone": "America/Chicago"
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Ready"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "locations.miloapis.com/v1alpha1",
+   "kind": "Location",
+   "metadata": {
+    "name": "us-east-1",
+    "uid": "f9843748-076f-4370-9f98-d98f853faa0c",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com"
+    }
+   },
+   "spec": {
+    "coordinates": {
+     "latitude": "39.0438",
+     "longitude": "-77.4874"
+    },
+    "locationClassRef": {
+     "name": "datum-managed"
+    },
+    "topology": {
+     "topology.datum.net/city": "Ashburn",
+     "topology.datum.net/city-code": "IAD",
+     "topology.datum.net/country": "United States",
+     "topology.datum.net/country-code": "US",
+     "topology.datum.net/province": "Virginia",
+     "topology.datum.net/province-code": "US-VA",
+     "topology.datum.net/region": "us-east-1",
+     "topology.datum.net/timezone": "America/New_York"
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Ready"
+     }
+    ]
+   }
+  }
+ ]
+}

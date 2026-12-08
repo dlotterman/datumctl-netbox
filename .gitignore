@@ -1,0 +1,6 @@
+/bin/
+/dist/
+*.test
+*.out
+/third_party/
+/datumctl-netbox

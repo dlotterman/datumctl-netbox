@@ -1,0 +1,776 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "Instance",
+   "metadata": {
+    "name": "demo-mvm-default-us-central-1-0",
+    "namespace": "default",
+    "uid": "78bb31f5-ecbc-48b8-a52f-845f7c302e36",
+    "labels": {
+     "compute.datumapis.com/instance-index": "0",
+     "compute.datumapis.com/location": "us-central-1",
+     "compute.datumapis.com/placement-name": "default",
+     "compute.datumapis.com/workload-deployment-name": "demo-mvm-default-us-central-1",
+     "compute.datumapis.com/workload-deployment-uid": "ebfca0bc-f8f3-444d-bd4e-7a7fef77df27",
+     "compute.datumapis.com/workload-name": "demo-mvm",
+     "compute.datumapis.com/workload-uid": "7c5bf52e-5a85-4dcf-add3-a84174f0a1b4"
+    }
+   },
+   "spec": {
+    "controller": {
+     "templateHash": "5cc564b84f"
+    },
+    "location": {
+     "name": "us-central-1"
+    },
+    "networkInterfaces": [
+     {
+      "ipFamilies": [
+       "IPv6"
+      ],
+      "name": "eth0",
+      "network": {
+       "name": "demo"
+      },
+      "reclaimPolicy": "Delete"
+     }
+    ],
+    "runtime": {
+     "class": "microvm",
+     "resources": {
+      "instanceType": "datumcloud-d1-standard-2"
+     },
+     "sandbox": {
+      "containers": [
+       {
+        "image": "registry.example/official/hello@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "app",
+        "ports": [
+         {
+          "name": "http",
+          "port": 8080,
+          "protocol": "TCP"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "QuotaGranted",
+      "status": "True",
+      "reason": "QuotaAvailable"
+     },
+     {
+      "type": "RuntimeReady",
+      "status": "True",
+      "reason": "RuntimeReady"
+     }
+    ],
+    "controller": {
+     "observedTemplateHash": "5cc564b84f"
+    },
+    "dns": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:24Z",
+        "message": "Private name is published",
+        "observedGeneration": 3,
+        "reason": "Published",
+        "status": "True",
+        "type": "Ready"
+       }
+      ],
+      "hostnames": [
+       "demo-mvm-default-us-central-1-0.instances.datum.internal"
+      ],
+      "network": {
+       "name": "demo",
+       "namespace": "default"
+      }
+     }
+    ],
+    "networkInterfaces": [
+     {
+      "addresses": [
+       {
+        "address": "fd20:0:77::3:0:0/96",
+        "family": "IPv6",
+        "gateway": "fd20:0:77::1",
+        "primary": true
+       }
+      ],
+      "assignments": {
+       "networkIP": "fd20:0:77::3:0:0/96"
+      },
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:13Z",
+        "message": "Every requested address is held",
+        "reason": "Allocated",
+        "status": "True",
+        "type": "Allocated"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:47:13Z",
+        "message": "VPCAttachment demo-mvm-default-us-central-1-0-eth0 and its attachment definition exist",
+        "reason": "AttachmentReady",
+        "status": "True",
+        "type": "Prepared"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:47:14Z",
+        "message": "Prefixes are being advertised",
+        "reason": "Advertised",
+        "status": "True",
+        "type": "Programmed"
+       }
+      ],
+      "name": "eth0",
+      "networkInterfaceRef": {
+       "name": "demo-mvm-default-us-central-1-0-eth0"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "Instance",
+   "metadata": {
+    "name": "demo-mvm-default-us-east-1-0",
+    "namespace": "default",
+    "uid": "14f8175c-3974-467d-b58b-cd00f2d71742",
+    "labels": {
+     "compute.datumapis.com/instance-index": "0",
+     "compute.datumapis.com/location": "us-east-1",
+     "compute.datumapis.com/placement-name": "default",
+     "compute.datumapis.com/workload-deployment-name": "demo-mvm-default-us-east-1",
+     "compute.datumapis.com/workload-deployment-uid": "5b8277f7-da03-4975-a1d1-47b7bb5e0082",
+     "compute.datumapis.com/workload-name": "demo-mvm",
+     "compute.datumapis.com/workload-uid": "7c5bf52e-5a85-4dcf-add3-a84174f0a1b4"
+    }
+   },
+   "spec": {
+    "controller": {
+     "templateHash": "5cc564b84f"
+    },
+    "location": {
+     "name": "us-east-1"
+    },
+    "networkInterfaces": [
+     {
+      "ipFamilies": [
+       "IPv6"
+      ],
+      "name": "eth0",
+      "network": {
+       "name": "demo"
+      },
+      "reclaimPolicy": "Delete"
+     }
+    ],
+    "runtime": {
+     "class": "microvm",
+     "resources": {
+      "instanceType": "datumcloud-d1-standard-2"
+     },
+     "sandbox": {
+      "containers": [
+       {
+        "image": "registry.example/official/hello@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "name": "app",
+        "ports": [
+         {
+          "name": "http",
+          "port": 8080,
+          "protocol": "TCP"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "QuotaGranted",
+      "status": "True",
+      "reason": "QuotaAvailable"
+     },
+     {
+      "type": "RuntimeReady",
+      "status": "True",
+      "reason": "RuntimeReady"
+     }
+    ],
+    "controller": {
+     "observedTemplateHash": "5cc564b84f"
+    },
+    "dns": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:23Z",
+        "message": "Private name is published",
+        "observedGeneration": 2,
+        "reason": "Published",
+        "status": "True",
+        "type": "Ready"
+       }
+      ],
+      "hostnames": [
+       "demo-mvm-default-us-east-1-0.instances.datum.internal"
+      ],
+      "network": {
+       "name": "demo",
+       "namespace": "default"
+      }
+     }
+    ],
+    "networkInterfaces": [
+     {
+      "addresses": [
+       {
+        "address": "fd20:0:77:1:0:2::/96",
+        "family": "IPv6",
+        "gateway": "fd20:0:77:1::1",
+        "primary": true
+       }
+      ],
+      "assignments": {
+       "networkIP": "fd20:0:77:1:0:2::/96"
+      },
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:13Z",
+        "message": "Every requested address is held",
+        "reason": "Allocated",
+        "status": "True",
+        "type": "Allocated"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:47:13Z",
+        "message": "VPCAttachment demo-mvm-default-us-east-1-0-eth0 and its attachment definition exist",
+        "reason": "AttachmentReady",
+        "status": "True",
+        "type": "Prepared"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:47:14Z",
+        "message": "Prefixes are being advertised",
+        "reason": "Advertised",
+        "status": "True",
+        "type": "Programmed"
+       }
+      ],
+      "name": "eth0",
+      "networkInterfaceRef": {
+       "name": "demo-mvm-default-us-east-1-0-eth0"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "Instance",
+   "metadata": {
+    "name": "demo-reg-default-us-central-1-0",
+    "namespace": "default",
+    "uid": "cc8e25c6-bcaa-45f8-bef5-11001a118275",
+    "labels": {
+     "compute.datumapis.com/instance-index": "0",
+     "compute.datumapis.com/location": "us-central-1",
+     "compute.datumapis.com/placement-name": "default",
+     "compute.datumapis.com/workload-deployment-name": "demo-reg-default-us-central-1",
+     "compute.datumapis.com/workload-deployment-uid": "8eee2cea-2990-4ab7-a3f2-8aefb6bd8164",
+     "compute.datumapis.com/workload-name": "demo-reg",
+     "compute.datumapis.com/workload-uid": "46e6a179-22ff-481d-8766-6ae90102cfb1"
+    }
+   },
+   "spec": {
+    "controller": {
+     "templateHash": "5dc8479f6b"
+    },
+    "location": {
+     "name": "us-central-1"
+    },
+    "networkInterfaces": [
+     {
+      "ipFamilies": [
+       "IPv6"
+      ],
+      "name": "eth0",
+      "network": {
+       "name": "demo"
+      },
+      "reclaimPolicy": "Delete"
+     }
+    ],
+    "runtime": {
+     "class": "general-purpose",
+     "resources": {
+      "instanceType": "datumcloud-d1-standard-2"
+     },
+     "sandbox": {
+      "containers": [
+       {
+        "image": "docker.io/library/registry:2",
+        "name": "app",
+        "ports": [
+         {
+          "name": "http",
+          "port": 5000,
+          "protocol": "TCP"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "QuotaGranted",
+      "status": "True",
+      "reason": "QuotaAvailable"
+     },
+     {
+      "type": "RuntimeReady",
+      "status": "True",
+      "reason": "RuntimeReady"
+     }
+    ],
+    "controller": {
+     "observedTemplateHash": "5dc8479f6b"
+    },
+    "dns": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:23Z",
+        "message": "Private name is published",
+        "observedGeneration": 3,
+        "reason": "Published",
+        "status": "True",
+        "type": "Ready"
+       }
+      ],
+      "hostnames": [
+       "demo-reg-default-us-central-1-0.instances.datum.internal"
+      ],
+      "network": {
+       "name": "demo",
+       "namespace": "default"
+      }
+     }
+    ],
+    "networkInterfaces": [
+     {
+      "addresses": [
+       {
+        "address": "fd20:0:77::2:0:0/96",
+        "family": "IPv6",
+        "gateway": "fd20:0:77::1",
+        "primary": true
+       }
+      ],
+      "assignments": {
+       "networkIP": "fd20:0:77::2:0:0/96"
+      },
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:43:56Z",
+        "message": "Every requested address is held",
+        "reason": "Allocated",
+        "status": "True",
+        "type": "Allocated"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:43:56Z",
+        "message": "VPCAttachment demo-reg-default-us-central-1-0-eth0 and its attachment definition exist",
+        "reason": "AttachmentReady",
+        "status": "True",
+        "type": "Prepared"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:43:57Z",
+        "message": "Prefixes are being advertised",
+        "reason": "Advertised",
+        "status": "True",
+        "type": "Programmed"
+       }
+      ],
+      "name": "eth0",
+      "networkInterfaceRef": {
+       "name": "demo-reg-default-us-central-1-0-eth0"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "Instance",
+   "metadata": {
+    "name": "demo-whoami-default-us-central-1-0",
+    "namespace": "default",
+    "uid": "bfd2cb98-e7ac-4ee6-b380-4615c9a4a9da",
+    "labels": {
+     "compute.datumapis.com/instance-index": "0",
+     "compute.datumapis.com/location": "us-central-1",
+     "compute.datumapis.com/placement-name": "default",
+     "compute.datumapis.com/workload-deployment-name": "demo-whoami-default-us-central-1",
+     "compute.datumapis.com/workload-deployment-uid": "346ea2c5-a861-4bfc-81f0-895940e363a2",
+     "compute.datumapis.com/workload-name": "demo-whoami",
+     "compute.datumapis.com/workload-uid": "3512bebc-40e5-488a-831e-8e79857cd7ae"
+    }
+   },
+   "spec": {
+    "controller": {
+     "templateHash": "6bffc6fc5"
+    },
+    "location": {
+     "name": "us-central-1"
+    },
+    "networkInterfaces": [
+     {
+      "ipFamilies": [
+       "IPv6"
+      ],
+      "name": "eth0",
+      "network": {
+       "name": "demo"
+      },
+      "reclaimPolicy": "Delete"
+     }
+    ],
+    "runtime": {
+     "class": "general-purpose",
+     "resources": {
+      "instanceType": "datumcloud-d1-micro-1"
+     },
+     "sandbox": {
+      "containers": [
+       {
+        "image": "docker.io/traefik/whoami:v1.11",
+        "name": "app",
+        "ports": [
+         {
+          "name": "http",
+          "port": 80,
+          "protocol": "TCP"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "QuotaGranted",
+      "status": "True",
+      "reason": "QuotaAvailable"
+     },
+     {
+      "type": "RuntimeReady",
+      "status": "True",
+      "reason": "RuntimeReady"
+     }
+    ],
+    "controller": {
+     "observedTemplateHash": "6bffc6fc5"
+    },
+    "dns": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:08Z",
+        "message": "Private name is published",
+        "observedGeneration": 3,
+        "reason": "Published",
+        "status": "True",
+        "type": "Ready"
+       }
+      ],
+      "hostnames": [
+       "demo-whoami-default-us-central-1-0.instances.datum.internal"
+      ],
+      "network": {
+       "name": "demo",
+       "namespace": "default"
+      }
+     }
+    ],
+    "networkInterfaces": [
+     {
+      "addresses": [
+       {
+        "address": "fd20:0:77::1:0:0/96",
+        "family": "IPv6",
+        "gateway": "fd20:0:77::1",
+        "primary": true
+       }
+      ],
+      "assignments": {
+       "networkIP": "fd20:0:77::1:0:0/96"
+      },
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:07:01Z",
+        "message": "Every requested address is held",
+        "reason": "Allocated",
+        "status": "True",
+        "type": "Allocated"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:02Z",
+        "message": "VPCAttachment demo-whoami-default-us-central-1-0-eth0 and its attachment definition exist",
+        "reason": "AttachmentReady",
+        "status": "True",
+        "type": "Prepared"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:03Z",
+        "message": "Prefixes are being advertised",
+        "reason": "Advertised",
+        "status": "True",
+        "type": "Programmed"
+       }
+      ],
+      "name": "eth0",
+      "networkInterfaceRef": {
+       "name": "demo-whoami-default-us-central-1-0-eth0"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "Instance",
+   "metadata": {
+    "name": "demo-whoami-default-us-east-1-0",
+    "namespace": "default",
+    "uid": "fcfa39ce-433b-48a8-8623-c83e83e90efe",
+    "labels": {
+     "compute.datumapis.com/instance-index": "0",
+     "compute.datumapis.com/location": "us-east-1",
+     "compute.datumapis.com/placement-name": "default",
+     "compute.datumapis.com/workload-deployment-name": "demo-whoami-default-us-east-1",
+     "compute.datumapis.com/workload-deployment-uid": "3b6ac474-f9ca-47d4-84a7-078976ee7ed4",
+     "compute.datumapis.com/workload-name": "demo-whoami",
+     "compute.datumapis.com/workload-uid": "3512bebc-40e5-488a-831e-8e79857cd7ae"
+    }
+   },
+   "spec": {
+    "controller": {
+     "templateHash": "6bffc6fc5"
+    },
+    "location": {
+     "name": "us-east-1"
+    },
+    "networkInterfaces": [
+     {
+      "ipFamilies": [
+       "IPv6"
+      ],
+      "name": "eth0",
+      "network": {
+       "name": "demo"
+      },
+      "reclaimPolicy": "Delete"
+     }
+    ],
+    "runtime": {
+     "class": "general-purpose",
+     "resources": {
+      "instanceType": "datumcloud-d1-micro-1"
+     },
+     "sandbox": {
+      "containers": [
+       {
+        "image": "docker.io/traefik/whoami:v1.11",
+        "name": "app",
+        "ports": [
+         {
+          "name": "http",
+          "port": 80,
+          "protocol": "TCP"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Available"
+     },
+     {
+      "type": "QuotaGranted",
+      "status": "True",
+      "reason": "QuotaAvailable"
+     },
+     {
+      "type": "RuntimeReady",
+      "status": "True",
+      "reason": "RuntimeReady"
+     }
+    ],
+    "controller": {
+     "observedTemplateHash": "6bffc6fc5"
+    },
+    "dns": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:06Z",
+        "message": "Private name is published",
+        "observedGeneration": 2,
+        "reason": "Published",
+        "status": "True",
+        "type": "Ready"
+       }
+      ],
+      "hostnames": [
+       "demo-whoami-default-us-east-1-0.instances.datum.internal"
+      ],
+      "network": {
+       "name": "demo",
+       "namespace": "default"
+      }
+     }
+    ],
+    "networkInterfaces": [
+     {
+      "addresses": [
+       {
+        "address": "fd20:0:77:1:0:1::/96",
+        "family": "IPv6",
+        "gateway": "fd20:0:77:1::1",
+        "primary": true
+       }
+      ],
+      "assignments": {
+       "networkIP": "fd20:0:77:1:0:1::/96"
+      },
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:07:02Z",
+        "message": "Every requested address is held",
+        "reason": "Allocated",
+        "status": "True",
+        "type": "Allocated"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:12Z",
+        "message": "VPCAttachment demo-whoami-default-us-east-1-0-eth0 and its attachment definition exist",
+        "reason": "AttachmentReady",
+        "status": "True",
+        "type": "Prepared"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:14Z",
+        "message": "Prefixes are being advertised",
+        "reason": "Advertised",
+        "status": "True",
+        "type": "Programmed"
+       }
+      ],
+      "name": "eth0",
+      "networkInterfaceRef": {
+       "name": "demo-whoami-default-us-east-1-0-eth0"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "_note": "SYNTHETIC. Shape follows the metal.datumapis.com/v1alpha1 Machine schema. status.asset is a proposed field the API does not serve; demo-metal-02 omits it on purpose.",
+ "items": [
+  {
+   "apiVersion": "metal.datumapis.com/v1alpha1",
+   "kind": "Machine",
+   "metadata": {
+    "name": "demo-metal-01",
+    "namespace": "default",
+    "uid": "11111111-2222-4333-8444-555555555501"
+   },
+   "spec": {
+    "machineClassRef": {
+     "name": "standard"
+    },
+    "machineProfileRef": {
+     "name": "accelerated-16c-64g"
+    },
+    "locationRef": {
+     "name": "us-central-1"
+    }
+   },
+   "status": {
+    "phase": "Ready",
+    "placement": {
+     "locationRef": {
+      "name": "us-central-1"
+     }
+    },
+    "asset": {
+     "manufacturer": "ExampleVendor",
+     "model": "EX-2U-GPU",
+     "serial": "SYN-0001-LAB",
+     "assetTag": "DATUM-LAB-1"
+    },
+    "allocatedHardware": {
+     "observedAt": "2026-12-07T12:00:00Z",
+     "hardware": {
+      "cpu": {
+       "architecture": "amd64",
+       "cores": 24
+      },
+      "memory": {
+       "capacity": "128Gi"
+      }
+     }
+    },
+    "network": {
+     "revision": "r1",
+     "interfaces": [
+      {
+       "name": "primary",
+       "network": {
+        "apiGroup": "networking.datumapis.com",
+        "kind": "Network",
+        "namespace": "default",
+        "name": "demo"
+       },
+       "macAddress": "02:00:00:00:00:10",
+       "mtu": 1440,
+       "addresses": [
+        {
+         "family": "IPv6",
+         "address": "fd20:0:77::5:0:0/96",
+         "gateway": "fd20:0:77::1",
+         "primary": true
+        }
+       ]
+      }
+     ]
+    },
+    "power": {
+     "state": "On"
+    },
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Allocated"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "metal.datumapis.com/v1alpha1",
+   "kind": "Machine",
+   "metadata": {
+    "name": "demo-metal-02",
+    "namespace": "default",
+    "uid": "11111111-2222-4333-8444-555555555502"
+   },
+   "spec": {
+    "machineClassRef": {
+     "name": "standard"
+    },
+    "machineProfileRef": {
+     "name": "general-8c-32g"
+    },
+    "locationRef": {
+     "name": "us-east-1"
+    }
+   },
+   "status": {
+    "phase": "Provisioning",
+    "placement": {
+     "locationRef": {
+      "name": "us-east-1"
+     }
+    },
+    "network": {
+     "revision": "r1",
+     "interfaces": [
+      {
+       "name": "primary",
+       "network": {
+        "name": "demo"
+       },
+       "mtu": 1440,
+       "addresses": [
+        {
+         "family": "IPv6",
+         "address": "fd20:0:77:1::20/64",
+         "gateway": "fd20:0:77:1::1",
+         "primary": true
+        }
+       ]
+      }
+     ]
+    },
+    "power": {
+     "state": "Unknown"
+    }
+   }
+  }
+ ]
+}

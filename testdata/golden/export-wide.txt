@@ -1,0 +1,17 @@
+KIND       NAME                                 LOCATION       ADDRESS                   NETWORK   DETAIL
+Network    demo                                 —              fd20:0:77::/48            demo      mtu 1440
+Subnet     demo-us-central-1-ipv6               us-central-1   fd20:0:77::/64            demo      private
+Subnet     demo-us-east-1-ipv6                  us-east-1      fd20:0:77:1::/64          demo      private
+Instance   demo-mvm-default-us-central-1-0      us-central-1   fd20:0:77::3:0:0/128      demo      microvm (MicroVM)
+Instance   demo-mvm-default-us-east-1-0         us-east-1      fd20:0:77:1:0:2::/128     demo      microvm (MicroVM)
+Instance   demo-reg-default-us-central-1-0      us-central-1   fd20:0:77::2:0:0/128      demo      general-purpose
+Instance   demo-whoami-default-us-central-1-0   us-central-1   fd20:0:77::1:0:0/128      demo      general-purpose
+Instance   demo-whoami-default-us-east-1-0      us-east-1      fd20:0:77:1:0:1::/128     demo      general-purpose
+NLB        demo-nlb                             us-central-1   2001:db8:c::1/128         demo      us-central-1.lb6.datumproxy.example
+NLB        demo-nlb                             us-east-1      2001:db8:d::7/128         demo      us-east-1.lb6.datumproxy.example
+Service    demo-mvm                             —              —                         —         tcp/8080 lb2.datumproxy.example
+Service    demo-reg                             —              —                         —         tcp/5000 lb1.datumproxy.example
+Service    demo-whoami                          —              —                         —         tcp/80 lb4.datumproxy.example,lb5.datumproxy.example
+Connect    laptop-demo                          us-east-1      fd20:0:77:1:0:9:0:1/128   demo      connector laptop
+Machine    demo-metal-01                        us-central-1   fd20:0:77::5:0:0/128      —         ExampleVendor EX-2U-GPU SYN-0001-LAB
+Machine    demo-metal-02                        us-east-1      fd20:0:77:1::20/64        —         —

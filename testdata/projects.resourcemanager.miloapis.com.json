@@ -1,0 +1,31 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "resourcemanager.miloapis.com/v1alpha1",
+   "kind": "Project",
+   "metadata": {
+    "name": "project",
+    "uid": "aaaaaaaa-0000-4000-8000-00000000000a"
+   }
+  },
+  {
+   "apiVersion": "resourcemanager.miloapis.com/v1alpha1",
+   "kind": "Project",
+   "metadata": {
+    "name": "project-b",
+    "uid": "bbbbbbbb-0000-4000-8000-00000000000b"
+   }
+  },
+  {
+   "apiVersion": "resourcemanager.miloapis.com/v1alpha1",
+   "kind": "Project",
+   "metadata": {
+    "name": "project-gone",
+    "uid": "cccccccc-0000-4000-8000-00000000000c",
+    "deletionTimestamp": "2026-12-08T00:00:00Z"
+   }
+  }
+ ]
+}

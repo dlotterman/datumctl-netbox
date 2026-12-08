@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "netbox.datumctl.datum.net/v1alpha1",
+  "project": {
+    "org": "example-org",
+    "name": "example-project"
+  },
+  "sources": [
+    {
+      "source": "networks",
+      "state": "read"
+    },
+    {
+      "source": "compute",
+      "state": "read"
+    },
+    {
+      "source": "nlb",
+      "state": "read"
+    },
+    {
+      "source": "alb",
+      "state": "read"
+    },
+    {
+      "source": "connect",
+      "state": "read"
+    },
+    {
+      "source": "metal",
+      "state": "read"
+    }
+  ],
+  "locations": [
+    {
+      "id": "d53b89a1-0323-4fe1-a63e-3469ee086027",
+      "name": "us-central-1",
+      "city": "Dallas",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "us-central-1",
+      "timeZone": "America/Chicago",
+      "latitude": 32.7767,
+      "longitude": -96.797
+    },
+    {
+      "id": "f9843748-076f-4370-9f98-d98f853faa0c",
+      "name": "us-east-1",
+      "city": "Ashburn",
+      "country": "United States",
+      "countryCode": "US",
+      "region": "us-east-1",
+      "timeZone": "America/New_York",
+      "latitude": 39.0438,
+      "longitude": -77.4874
+    }
+  ],
+  "networks": [
+    {
+      "id": "0b325ed1-5e5d-41f5-95b5-d3b369fabae7",
+      "name": "demo",
+      "namespace": "default",
+      "prefix": "fd20:0:77::/48",
+      "mtu": 1440
+    }
+  ],
+  "subnets": [
+    {
+      "id": "b13c418b-7870-4f73-8d0c-8cf5725e844c",
+      "name": "demo-us-central-1-ipv6",
+      "network": "demo",
+      "location": "us-central-1",
+      "prefix": "fd20:0:77::/64",
+      "class": "private"
+    },
+    {
+      "id": "c0165917-2b5b-493a-8e5d-8a2aa157c11f",
+      "name": "demo-us-east-1-ipv6",
+      "network": "demo",
+      "location": "us-east-1",
+      "prefix": "fd20:0:77:1::/64",
+      "class": "private"
+    }
+  ],
+  "instances": [
+    {
+      "id": "78bb31f5-ecbc-48b8-a52f-845f7c302e36",
+      "name": "demo-mvm-default-us-central-1-0",
+      "namespace": "default",
+      "workload": "demo-mvm",
+      "location": "us-central-1",
+      "runtime": "microvm",
+      "microVM": true,
+      "instanceType": "datumcloud-d1-standard-2",
+      "vcpus": 1,
+      "memoryMB": 2048,
+      "ready": true,
+      "interfaces": [
+        {
+          "name": "eth0",
+          "network": "demo",
+          "dnsName": "demo-mvm-default-us-central-1-0.instances.datum.internal",
+          "addresses": [
+            {
+              "host": "fd20:0:77::3:0:0",
+              "bits": 128,
+              "block": "fd20:0:77::3:0:0/96",
+              "gateway": "fd20:0:77::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14f8175c-3974-467d-b58b-cd00f2d71742",
+      "name": "demo-mvm-default-us-east-1-0",
+      "namespace": "default",
+      "workload": "demo-mvm",
+      "location": "us-east-1",
+      "runtime": "microvm",
+      "microVM": true,
+      "instanceType": "datumcloud-d1-standard-2",
+      "vcpus": 1,
+      "memoryMB": 2048,
+      "ready": true,
+      "interfaces": [
+        {
+          "name": "eth0",
+          "network": "demo",
+          "dnsName": "demo-mvm-default-us-east-1-0.instances.datum.internal",
+          "addresses": [
+            {
+              "host": "fd20:0:77:1:0:2::",
+              "bits": 128,
+              "block": "fd20:0:77:1:0:2::/96",
+              "gateway": "fd20:0:77:1::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cc8e25c6-bcaa-45f8-bef5-11001a118275",
+      "name": "demo-reg-default-us-central-1-0",
+      "namespace": "default",
+      "workload": "demo-reg",
+      "location": "us-central-1",
+      "runtime": "general-purpose",
+      "microVM": false,
+      "instanceType": "datumcloud-d1-standard-2",
+      "vcpus": 1,
+      "memoryMB": 2048,
+      "ready": true,
+      "interfaces": [
+        {
+          "name": "eth0",
+          "network": "demo",
+          "dnsName": "demo-reg-default-us-central-1-0.instances.datum.internal",
+          "addresses": [
+            {
+              "host": "fd20:0:77::2:0:0",
+              "bits": 128,
+              "block": "fd20:0:77::2:0:0/96",
+              "gateway": "fd20:0:77::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bfd2cb98-e7ac-4ee6-b380-4615c9a4a9da",
+      "name": "demo-whoami-default-us-central-1-0",
+      "namespace": "default",
+      "workload": "demo-whoami",
+      "location": "us-central-1",
+      "runtime": "general-purpose",
+      "microVM": false,
+      "instanceType": "datumcloud-d1-micro-1",
+      "vcpus": 0.25,
+      "memoryMB": 512,
+      "ready": true,
+      "interfaces": [
+        {
+          "name": "eth0",
+          "network": "demo",
+          "dnsName": "demo-whoami-default-us-central-1-0.instances.datum.internal",
+          "addresses": [
+            {
+              "host": "fd20:0:77::1:0:0",
+              "bits": 128,
+              "block": "fd20:0:77::1:0:0/96",
+              "gateway": "fd20:0:77::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fcfa39ce-433b-48a8-8623-c83e83e90efe",
+      "name": "demo-whoami-default-us-east-1-0",
+      "namespace": "default",
+      "workload": "demo-whoami",
+      "location": "us-east-1",
+      "runtime": "general-purpose",
+      "microVM": false,
+      "instanceType": "datumcloud-d1-micro-1",
+      "vcpus": 0.25,
+      "memoryMB": 512,
+      "ready": true,
+      "interfaces": [
+        {
+          "name": "eth0",
+          "network": "demo",
+          "dnsName": "demo-whoami-default-us-east-1-0.instances.datum.internal",
+          "addresses": [
+            {
+              "host": "fd20:0:77:1:0:1::",
+              "bits": 128,
+              "block": "fd20:0:77:1:0:1::/96",
+              "gateway": "fd20:0:77:1::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "8db0212e-d227-49ef-831d-3c4a2b8cf2eb",
+      "name": "demo-mvm",
+      "namespace": "default",
+      "workload": "demo-mvm",
+      "ports": [
+        {
+          "name": "http",
+          "protocol": "tcp",
+          "port": 8080
+        }
+      ],
+      "hostnames": [
+        "lb2.datumproxy.example"
+      ]
+    },
+    {
+      "id": "11aaa8ff-b10e-41d2-9288-8d7fb8dd0c17",
+      "name": "demo-reg",
+      "namespace": "default",
+      "workload": "demo-reg",
+      "ports": [
+        {
+          "name": "http",
+          "protocol": "tcp",
+          "port": 5000
+        }
+      ],
+      "hostnames": [
+        "lb1.datumproxy.example"
+      ]
+    },
+    {
+      "id": "3f4731e4-3f8c-4d59-9be8-0120e5883836",
+      "name": "demo-whoami",
+      "namespace": "default",
+      "workload": "demo-whoami",
+      "ports": [
+        {
+          "name": "http",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "hostnames": [
+        "lb4.datumproxy.example",
+        "lb5.datumproxy.example"
+      ],
+      "loadBalancers": [
+        "demo-nlb"
+      ]
+    }
+  ],
+  "loadBalancers": [
+    {
+      "id": "03bdd797-d6e8-4bc7-a0e5-fd7f8abcdc74",
+      "name": "demo-nlb",
+      "namespace": "default",
+      "network": "demo",
+      "listeners": [
+        {
+          "name": "tcp80",
+          "protocol": "tcp",
+          "port": 80
+        }
+      ],
+      "addresses": [
+        {
+          "id": "081a3f5b-991c-41c4-a98a-993a2836ea10",
+          "location": "us-central-1",
+          "hostname": "us-central-1.lb6.datumproxy.example",
+          "address": {
+            "host": "2001:db8:c::1",
+            "bits": 128
+          }
+        },
+        {
+          "id": "0bacbf1d-c3de-4c42-9613-8928b1cf9cf2",
+          "location": "us-east-1",
+          "hostname": "us-east-1.lb6.datumproxy.example",
+          "address": {
+            "host": "2001:db8:d::7",
+            "bits": 128
+          }
+        }
+      ],
+      "services": [
+        {
+          "name": "demo-whoami",
+          "port": "http"
+        }
+      ]
+    }
+  ],
+  "remoteMembers": [
+    {
+      "id": "22222222-0000-4000-8000-000000000002",
+      "name": "laptop-demo",
+      "namespace": "default",
+      "connector": "laptop",
+      "gateway": "demo-us-east-1",
+      "network": "demo",
+      "location": "us-east-1",
+      "endpointID": "synthetic-connector-endpoint",
+      "address": {
+        "host": "fd20:0:77:1:0:9:0:1",
+        "bits": 128,
+        "block": "fd20:0:77:1:0:9::/96"
+      }
+    }
+  ],
+  "machines": [
+    {
+      "id": "11111111-2222-4333-8444-555555555501",
+      "name": "demo-metal-01",
+      "namespace": "default",
+      "location": "us-central-1",
+      "class": "standard",
+      "profile": "accelerated-16c-64g",
+      "phase": "Ready",
+      "power": "On",
+      "manufacturer": "ExampleVendor",
+      "model": "EX-2U-GPU",
+      "serial": "SYN-0001-LAB",
+      "assetTag": "DATUM-LAB-1",
+      "interfaces": [
+        {
+          "name": "primary",
+          "network": "demo",
+          "mtu": 1440,
+          "mac": "02:00:00:00:00:10",
+          "addresses": [
+            {
+              "host": "fd20:0:77::5:0:0",
+              "bits": 128,
+              "block": "fd20:0:77::5:0:0/96",
+              "gateway": "fd20:0:77::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11111111-2222-4333-8444-555555555502",
+      "name": "demo-metal-02",
+      "namespace": "default",
+      "location": "us-east-1",
+      "class": "standard",
+      "profile": "general-8c-32g",
+      "phase": "Provisioning",
+      "power": "Unknown",
+      "interfaces": [
+        {
+          "name": "primary",
+          "network": "demo",
+          "mtu": 1440,
+          "addresses": [
+            {
+              "host": "fd20:0:77:1::20",
+              "bits": 64,
+              "gateway": "fd20:0:77:1::1",
+              "primary": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

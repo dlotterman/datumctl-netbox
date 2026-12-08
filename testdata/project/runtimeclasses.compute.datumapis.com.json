@@ -1,0 +1,245 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "RuntimeClass",
+   "metadata": {
+    "name": "general-purpose",
+    "uid": "45672d36-bfad-4290-83f4-fedf0bea8be8",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com",
+     "services.miloapis.com/entitlement": "compute",
+     "services.miloapis.com/provisioned-resource": "runtime-classes",
+     "services.miloapis.com/service-name": "compute-datumapis-com"
+    }
+   },
+   "spec": {
+    "capabilities": {
+     "compatibility": "Runs standard Linux container images without modification, including images that need a full filesystem, dynamic linking, or credentials to pull. A container can request any Linux capability its image needs, such as CHOWN or SETUID, and the capability applies only inside the instance's own virtual machine. Storage lives with the instance: durable disks and raw device attachments are not offered yet, and neither is booting a customer-supplied virtual machine image.",
+     "features": [
+      "sandboxRuntime",
+      "configMapVolumes",
+      "secretVolumes",
+      "envFrom",
+      "imagePullSecrets",
+      "containerCapabilities",
+      "exec",
+      "execTerminal",
+      "sandboxSysctls",
+      "gracefulTermination"
+     ],
+     "grantableCapabilities": [
+      "AUDIT_CONTROL",
+      "AUDIT_READ",
+      "AUDIT_WRITE",
+      "BLOCK_SUSPEND",
+      "BPF",
+      "CHECKPOINT_RESTORE",
+      "CHOWN",
+      "DAC_OVERRIDE",
+      "DAC_READ_SEARCH",
+      "FOWNER",
+      "FSETID",
+      "IPC_LOCK",
+      "IPC_OWNER",
+      "KILL",
+      "LEASE",
+      "LINUX_IMMUTABLE",
+      "MAC_ADMIN",
+      "MAC_OVERRIDE",
+      "MKNOD",
+      "NET_ADMIN",
+      "NET_BIND_SERVICE",
+      "NET_BROADCAST",
+      "NET_RAW",
+      "PERFMON",
+      "SETFCAP",
+      "SETGID",
+      "SETPCAP",
+      "SETUID",
+      "SYSLOG",
+      "SYS_ADMIN",
+      "SYS_BOOT",
+      "SYS_CHROOT",
+      "SYS_MODULE",
+      "SYS_NICE",
+      "SYS_PACCT",
+      "SYS_PTRACE",
+      "SYS_RAWIO",
+      "SYS_RESOURCE",
+      "SYS_TIME",
+      "SYS_TTY_CONFIG",
+      "WAKE_ALARM"
+     ],
+     "supportedSysctls": [
+      {
+       "allowedValues": [
+        "0",
+        "1"
+       ],
+       "name": "net.ipv4.ip_forward"
+      },
+      {
+       "allowedValues": [
+        "0",
+        "1"
+       ],
+       "name": "net.ipv6.conf.all.forwarding"
+      },
+      {
+       "allowedValues": [
+        "0",
+        "1"
+       ],
+       "name": "net.ipv6.conf.default.forwarding"
+      }
+     ]
+    },
+    "controllerName": "compute.datumapis.com/kata-provider",
+    "defaultSecurityContext": {
+     "allowPrivilegeEscalation": false,
+     "capabilities": {
+      "add": [
+       "CHOWN",
+       "DAC_OVERRIDE",
+       "FOWNER",
+       "FSETID",
+       "KILL",
+       "NET_BIND_SERVICE",
+       "SETFCAP",
+       "SETGID",
+       "SETPCAP",
+       "SETUID"
+      ]
+     },
+     "seccompProfile": {
+      "type": "RuntimeDefault"
+     }
+    },
+    "description": "Runs arbitrary Linux container images. Slower to start and more expensive per instance than MicroVM, but an image that runs elsewhere runs here.",
+    "displayName": "General purpose",
+    "isolation": {
+     "boundary": "virtual-machine",
+     "description": "Each instance runs in its own lightweight virtual machine with its own kernel. No kernel is shared between tenants."
+    },
+    "lifecycle": {
+     "description": "Instances take several seconds to start, dominated by booting a kernel and pulling the image. Suspend, resume, and snapshot are not offered yet."
+    },
+    "networkAttachment": "HypervisorDeclared"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Served"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "RuntimeClass",
+   "metadata": {
+    "name": "microvm",
+    "uid": "631947a1-4463-4b19-be53-f4e5da3968fd",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com",
+     "services.miloapis.com/entitlement": "compute",
+     "services.miloapis.com/provisioned-resource": "runtime-classes",
+     "services.miloapis.com/service-name": "compute-datumapis-com"
+    }
+   },
+   "spec": {
+    "capabilities": {
+     "compatibility": "Runs x86_64 images built with datumctl compute build that include every file the program loads. The root filesystem is held in memory, so image size counts against the instance's memory and disk-backed volumes are not available. Images in a private registry are pulled with the credentials the instance names in its image pull secrets.",
+     "features": [
+      "sandboxRuntime",
+      "configMapVolumes",
+      "secretVolumes",
+      "envFrom",
+      "imagePullSecrets",
+      "exec",
+      "execTerminal",
+      "gracefulTermination"
+     ]
+    },
+    "controllerName": "compute.datumapis.com/unikraft-provider",
+    "default": true,
+    "description": "Starts in a fraction of the time a container platform takes and carries very little per-instance overhead, in exchange for narrow image compatibility. Best for bursty, short-lived, purpose-built workloads.",
+    "displayName": "MicroVM",
+    "isolation": {
+     "boundary": "unikernel",
+     "description": "Each instance runs in its own lightweight virtual machine with a minimal kernel. No kernel is shared between tenants."
+    },
+    "lifecycle": {
+     "description": "A first start pulls the image and takes a few seconds. Once the image is present on the host, an instance boots in tens of milliseconds. The platform parks an idle instance into a snapshot and restores it on the next request, so an idle instance keeps its state without holding the host's memory. Suspend and resume run on the platform's own schedule and cannot be invoked directly. When an instance is deleted or replaced, the application receives SIGTERM and has up to the instance's termination grace period to exit before it is stopped.",
+     "typicalStartupTime": "7s"
+    },
+    "networkAttachment": "Hypervisor"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Served"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "RuntimeClass",
+   "metadata": {
+    "name": "unikernel",
+    "uid": "b9842b6d-245b-493f-b4ec-d2cc7bf38422",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com",
+     "services.miloapis.com/entitlement": "compute",
+     "services.miloapis.com/provisioned-resource": "runtime-classes",
+     "services.miloapis.com/service-name": "compute-datumapis-com"
+    }
+   },
+   "spec": {
+    "capabilities": {
+     "compatibility": "Runs x86_64 images built with datumctl compute build that include every file the program loads. The root filesystem is held in memory, so image size counts against the instance's memory and disk-backed volumes are not available. Images in a private registry are pulled with the credentials the instance names in its image pull secrets.",
+     "features": [
+      "sandboxRuntime",
+      "configMapVolumes",
+      "secretVolumes",
+      "envFrom",
+      "imagePullSecrets",
+      "exec",
+      "execTerminal",
+      "gracefulTermination"
+     ]
+    },
+    "controllerName": "compute.datumapis.com/unikraft-provider",
+    "default": false,
+    "description": "Starts in a fraction of the time a container platform takes and carries very little per-instance overhead, in exchange for narrow image compatibility. Best for bursty, short-lived, purpose-built workloads.",
+    "displayName": "Unikernel fast path",
+    "isolation": {
+     "boundary": "unikernel",
+     "description": "Each instance runs in its own lightweight virtual machine with a minimal kernel. No kernel is shared between tenants."
+    },
+    "lifecycle": {
+     "description": "A first start pulls the image and takes a few seconds. Once the image is present on the host, an instance boots in tens of milliseconds. The platform parks an idle instance into a snapshot and restores it on the next request, so an idle instance keeps its state without holding the host's memory. Suspend and resume run on the platform's own schedule and cannot be invoked directly. When an instance is deleted or replaced, the application receives SIGTERM and has up to the instance's termination grace period to exit before it is stopped.",
+     "typicalStartupTime": "7s"
+    },
+    "networkAttachment": "Hypervisor"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Available",
+      "status": "True",
+      "reason": "Served"
+     }
+    ]
+   }
+  }
+ ]
+}

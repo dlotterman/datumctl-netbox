@@ -1,0 +1,53 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "Network",
+   "metadata": {
+    "name": "other-lab",
+    "namespace": "default",
+    "uid": "8b325ed1-5e5d-41f5-95b5-d3b369fabae7"
+   },
+   "spec": {
+    "dns": {},
+    "egress": {
+     "internet": {
+      "mode": "Enabled"
+     }
+    },
+    "ipFamilies": [
+     "IPv6"
+    ],
+    "ipam": {
+     "mode": "Auto"
+    },
+    "mtu": 1440
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Ready"
+     },
+     {
+      "type": "IPAMAllocated",
+      "status": "True",
+      "reason": "Allocated"
+     }
+    ],
+    "ipam": {
+     "ipv6Prefix": "fd20:0:88::/48",
+     "ipv6PrefixRef": {
+      "claimName": "network-8b325ed1-5e5d-41f5-95b5-d3b369fabae7",
+      "namespace": "default",
+      "poolName": "datum-vpc-ipv6-project-example-other-lab-c551657b",
+      "project": "project-example"
+     }
+    }
+   }
+  }
+ ]
+}

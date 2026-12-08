@@ -1,0 +1,98 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "Subnet",
+   "metadata": {
+    "name": "demo-us-central-1-ipv6",
+    "namespace": "default",
+    "uid": "b13c418b-7870-4f73-8d0c-8cf5725e844c",
+    "labels": {
+     "networking.datumapis.com/location": "us-central-1",
+     "networking.datumapis.com/network": "demo"
+    }
+   },
+   "spec": {
+    "ipFamily": "IPv6",
+    "location": {
+     "name": "us-central-1"
+    },
+    "networkContext": {
+     "name": "demo-us-central-1"
+    },
+    "prefixLength": 64,
+    "startAddress": "fd20:0:77::",
+    "subnetClass": "private"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Allocated",
+      "status": "True",
+      "reason": "PrefixAllocated"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Ready"
+     }
+    ],
+    "prefixLength": 64,
+    "startAddress": "fd20:0:77::"
+   }
+  },
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "Subnet",
+   "metadata": {
+    "name": "demo-us-east-1-ipv6",
+    "namespace": "default",
+    "uid": "c0165917-2b5b-493a-8e5d-8a2aa157c11f",
+    "labels": {
+     "networking.datumapis.com/location": "us-east-1",
+     "networking.datumapis.com/network": "demo"
+    }
+   },
+   "spec": {
+    "ipFamily": "IPv6",
+    "location": {
+     "name": "us-east-1"
+    },
+    "networkContext": {
+     "name": "demo-us-east-1"
+    },
+    "prefixLength": 64,
+    "startAddress": "fd20:0:77:1::",
+    "subnetClass": "private"
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Allocated",
+      "status": "True",
+      "reason": "PrefixAllocated"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Ready"
+     }
+    ],
+    "prefixLength": 64,
+    "startAddress": "fd20:0:77:1::"
+   }
+  }
+ ]
+}

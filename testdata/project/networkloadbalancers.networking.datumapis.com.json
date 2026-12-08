@@ -1,0 +1,220 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "NetworkLoadBalancer",
+   "metadata": {
+    "name": "demo-nlb",
+    "namespace": "default",
+    "uid": "03bdd797-d6e8-4bc7-a0e5-fd7f8abcdc74",
+    "labels": {
+     "demo": "true"
+    }
+   },
+   "spec": {
+    "exposure": {
+     "addresses": [
+      {
+       "families": [
+        "IPv6"
+       ],
+       "locations": {
+        "from": "Backends"
+       },
+       "name": "public"
+      }
+     ]
+    },
+    "listeners": [
+     {
+      "addressRefs": [
+       "public"
+      ],
+      "name": "tcp80",
+      "port": 80,
+      "protocol": "TCP"
+     }
+    ],
+    "networkRef": {
+     "name": "demo"
+    }
+   },
+   "status": {
+    "addressRequests": [
+     {
+      "locationSource": "Backends",
+      "name": "public",
+      "resolvedLocations": [
+       "us-central-1",
+       "us-east-1"
+      ]
+     }
+    ],
+    "conditions": [
+     {
+      "type": "Allocated",
+      "status": "True",
+      "reason": "Allocated"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Ready"
+     },
+     {
+      "type": "Degraded",
+      "status": "False",
+      "reason": "ListenerReadiness"
+     }
+    ],
+    "endpoints": [
+     {
+      "addresses": [
+       {
+        "announced": true,
+        "claimRef": {
+         "name": "nlb-03bdd797-d6e8-4bc7-a0e5-fd7f8abcdc74-public-2bc7dd7c817d3e51",
+         "namespace": "default",
+         "project": "project-example",
+         "uid": "081a3f5b-991c-41c4-a98a-993a2836ea10"
+        },
+        "conditions": [
+         {
+          "lastTransitionTime": "2026-12-07T23:08:44Z",
+          "message": "Public address is held in IPAM",
+          "observedGeneration": 1,
+          "reason": "Allocated",
+          "status": "True",
+          "type": "Allocated"
+         },
+         {
+          "lastTransitionTime": "2026-12-07T23:08:56Z",
+          "message": "programmed by every serving location",
+          "observedGeneration": 1,
+          "reason": "Programmed",
+          "status": "True",
+          "type": "Programmed"
+         },
+         {
+          "lastTransitionTime": "2026-12-07T23:08:56Z",
+          "message": "Announced by 1/1 cells",
+          "observedGeneration": 1,
+          "reason": "Announced",
+          "status": "True",
+          "type": "Announced"
+         }
+        ],
+        "dnsPublished": true,
+        "family": "IPv6",
+        "value": "2001:db8:c::1",
+        "withdrawalPending": true
+       }
+      ],
+      "canonicalHostname": "us-central-1.lb6.datumproxy.example",
+      "listeners": [
+       {
+        "conditions": [
+         {
+          "lastTransitionTime": "2026-12-07T23:08:56Z",
+          "message": "programmed by every serving location",
+          "observedGeneration": 1,
+          "reason": "Programmed",
+          "status": "True",
+          "type": "Programmed"
+         },
+         {
+          "lastTransitionTime": "2026-12-07T23:08:56Z",
+          "message": "announced by every serving location",
+          "observedGeneration": 1,
+          "reason": "Announced",
+          "status": "True",
+          "type": "Announced"
+         }
+        ],
+        "name": "tcp80"
+       }
+      ],
+      "location": "us-central-1",
+      "requestName": "public"
+     },
+     {
+      "addresses": [
+       {
+        "announced": true,
+        "claimRef": {
+         "name": "nlb-03bdd797-d6e8-4bc7-a0e5-fd7f8abcdc74-public-de5e163a44696ee2",
+         "namespace": "default",
+         "project": "project-example",
+         "uid": "0bacbf1d-c3de-4c42-9613-8928b1cf9cf2"
+        },
+        "conditions": [
+         {
+          "lastTransitionTime": "2026-12-07T23:08:44Z",
+          "message": "Public address is held in IPAM",
+          "observedGeneration": 1,
+          "reason": "Allocated",
+          "status": "True",
+          "type": "Allocated"
+         },
+         {
+          "lastTransitionTime": "2026-12-07T23:08:54Z",
+          "message": "programmed by every serving location",
+          "observedGeneration": 1,
+          "reason": "Programmed",
+          "status": "True",
+          "type": "Programmed"
+         },
+         {
+          "lastTransitionTime": "2026-12-07T23:08:54Z",
+          "message": "Announced by 1/1 cells",
+          "observedGeneration": 1,
+          "reason": "Announced",
+          "status": "True",
+          "type": "Announced"
+         }
+        ],
+        "dnsPublished": true,
+        "family": "IPv6",
+        "value": "2001:db8:d::7",
+        "withdrawalPending": true
+       }
+      ],
+      "canonicalHostname": "us-east-1.lb6.datumproxy.example",
+      "listeners": [
+       {
+        "conditions": [
+         {
+          "lastTransitionTime": "2026-12-07T23:08:56Z",
+          "message": "programmed by every serving location",
+          "observedGeneration": 1,
+          "reason": "Programmed",
+          "status": "True",
+          "type": "Programmed"
+         },
+         {
+          "lastTransitionTime": "2026-12-07T23:08:56Z",
+          "message": "announced by every serving location",
+          "observedGeneration": 1,
+          "reason": "Announced",
+          "status": "True",
+          "type": "Announced"
+         }
+        ],
+        "name": "tcp80"
+       }
+      ],
+      "location": "us-east-1",
+      "requestName": "public"
+     }
+    ]
+   }
+  }
+ ]
+}

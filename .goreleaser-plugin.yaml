@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+#
+# Release archives for the datumctl plugin manager, in the same shape as the
+# official plugins: one archive per platform, named
+# datumctl-netbox_<Os>_<arch>.<ext>, plus checksums.txt. `datumctl plugin
+# install dlotterman/datumctl-netbox` looks for exactly these names.
+version: 2
+
+project_name: datumctl-netbox
+
+before:
+  hooks:
+    - go mod tidy
+    - sh hack/third-party-licenses.sh third_party/licenses
+
+builds:
+  - id: datumctl-netbox
+    binary: datumctl-netbox
+    main: ./cmd/datumctl-netbox
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ignore:
+      # datumctl resolves no windows/arm64 asset name.
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - "-s -w -X main.version=v{{ .Version }}"
+
+archives:
+  - id: datumctl-netbox
+    ids: [datumctl-netbox]
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE
+      - NOTICE
+      - README.md
+      - CHANGELOG.md
+      - third_party/licenses/**/*
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- title .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else }}{{ .Arch }}{{ end }}
+
+checksum:
+  name_template: "checksums.txt"
+
+changelog:
+  # Release notes come from CHANGELOG.md; see the release workflow.
+  disable: true
+
+release:
+  prerelease: auto

@@ -1,0 +1,548 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "HTTPProxy",
+   "metadata": {
+    "name": "demo-alb-ext",
+    "namespace": "default",
+    "uid": "1e566107-2304-4622-9a24-2484933b1ed3"
+   },
+   "spec": {
+    "rules": [
+     {
+      "filters": [
+       {
+        "requestRedirect": {
+         "scheme": "https",
+         "statusCode": 301
+        },
+        "type": "RequestRedirect"
+       }
+      ],
+      "matches": [
+       {
+        "headers": [
+         {
+          "name": "x-forwarded-proto",
+          "type": "Exact",
+          "value": "http"
+         }
+        ],
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     },
+     {
+      "backends": [
+       {
+        "endpoint": "https://example.com",
+        "weight": 1
+       }
+      ],
+      "matches": [
+       {
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     }
+    ]
+   },
+   "status": {
+    "addresses": [
+     {
+      "type": "Hostname",
+      "value": "lb3.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v4.lb3.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v6.lb3.datumproxy.example"
+     }
+    ],
+    "canonicalHostname": "lb3.datumproxy.example",
+    "conditions": [
+     {
+      "type": "Accepted",
+      "status": "True",
+      "reason": "Accepted"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "CertificatesReady",
+      "status": "True",
+      "reason": "AllCertificatesReady"
+     }
+    ],
+    "hostnameStatuses": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:07:53Z",
+        "message": "Hostname successfully claimed",
+        "observedGeneration": 1,
+        "reason": "Claimed",
+        "status": "True",
+        "type": "Available"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:53Z",
+        "message": "Using shared wildcard TLS certificate",
+        "observedGeneration": 1,
+        "reason": "CertificateIssued",
+        "status": "True",
+        "type": "CertificateReady"
+       }
+      ],
+      "hostname": "lb3.datumproxy.example"
+     }
+    ],
+    "hostnames": [
+     "lb3.datumproxy.example"
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "HTTPProxy",
+   "metadata": {
+    "name": "demo-alb-svc",
+    "namespace": "default",
+    "uid": "7ef1d665-4c0f-4dde-a27b-c63354d05d22"
+   },
+   "spec": {
+    "rules": [
+     {
+      "filters": [
+       {
+        "requestRedirect": {
+         "scheme": "https",
+         "statusCode": 301
+        },
+        "type": "RequestRedirect"
+       }
+      ],
+      "matches": [
+       {
+        "headers": [
+         {
+          "name": "x-forwarded-proto",
+          "type": "Exact",
+          "value": "http"
+         }
+        ],
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     },
+     {
+      "backends": [
+       {
+        "networkService": {
+         "name": "demo-whoami",
+         "port": "http"
+        },
+        "weight": 1
+       }
+      ],
+      "matches": [
+       {
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     }
+    ]
+   },
+   "status": {
+    "addresses": [
+     {
+      "type": "Hostname",
+      "value": "lb5.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v4.lb5.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v6.lb5.datumproxy.example"
+     }
+    ],
+    "canonicalHostname": "lb5.datumproxy.example",
+    "conditions": [
+     {
+      "type": "Accepted",
+      "status": "True",
+      "reason": "Accepted"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "CertificatesReady",
+      "status": "True",
+      "reason": "AllCertificatesReady"
+     }
+    ],
+    "hostnameStatuses": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:07:55Z",
+        "message": "Hostname successfully claimed",
+        "observedGeneration": 1,
+        "reason": "Claimed",
+        "status": "True",
+        "type": "Available"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:55Z",
+        "message": "Using shared wildcard TLS certificate",
+        "observedGeneration": 1,
+        "reason": "CertificateIssued",
+        "status": "True",
+        "type": "CertificateReady"
+       }
+      ],
+      "hostname": "lb5.datumproxy.example"
+     }
+    ],
+    "hostnames": [
+     "lb5.datumproxy.example"
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "HTTPProxy",
+   "metadata": {
+    "name": "demo-mvm",
+    "namespace": "default",
+    "uid": "cc334749-d03c-415e-806a-276f3b354dc0",
+    "labels": {
+     "compute.datumapis.com/workload-name": "demo-mvm",
+     "compute.datumapis.com/workload-uid": "7c5bf52e-5a85-4dcf-add3-a84174f0a1b4"
+    }
+   },
+   "spec": {
+    "rules": [
+     {
+      "backends": [
+       {
+        "networkService": {
+         "name": "demo-mvm",
+         "port": "http"
+        },
+        "weight": 1
+       }
+      ],
+      "matches": [
+       {
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     }
+    ]
+   },
+   "status": {
+    "addresses": [
+     {
+      "type": "Hostname",
+      "value": "lb2.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v4.lb2.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v6.lb2.datumproxy.example"
+     }
+    ],
+    "canonicalHostname": "lb2.datumproxy.example",
+    "conditions": [
+     {
+      "type": "Accepted",
+      "status": "True",
+      "reason": "Accepted"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "CertificatesReady",
+      "status": "True",
+      "reason": "AllCertificatesReady"
+     }
+    ],
+    "hostnameStatuses": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:47:14Z",
+        "message": "Hostname successfully claimed",
+        "observedGeneration": 1,
+        "reason": "Claimed",
+        "status": "True",
+        "type": "Available"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:47:14Z",
+        "message": "Using shared wildcard TLS certificate",
+        "observedGeneration": 1,
+        "reason": "CertificateIssued",
+        "status": "True",
+        "type": "CertificateReady"
+       }
+      ],
+      "hostname": "lb2.datumproxy.example"
+     }
+    ],
+    "hostnames": [
+     "lb2.datumproxy.example"
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "HTTPProxy",
+   "metadata": {
+    "name": "demo-reg",
+    "namespace": "default",
+    "uid": "bb8a8702-489b-4d68-98e7-a9e4027ca615",
+    "labels": {
+     "compute.datumapis.com/workload-name": "demo-reg",
+     "compute.datumapis.com/workload-uid": "46e6a179-22ff-481d-8766-6ae90102cfb1"
+    }
+   },
+   "spec": {
+    "rules": [
+     {
+      "backends": [
+       {
+        "networkService": {
+         "name": "demo-reg",
+         "port": "http"
+        },
+        "weight": 1
+       }
+      ],
+      "matches": [
+       {
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     }
+    ]
+   },
+   "status": {
+    "addresses": [
+     {
+      "type": "Hostname",
+      "value": "lb1.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v4.lb1.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v6.lb1.datumproxy.example"
+     }
+    ],
+    "canonicalHostname": "lb1.datumproxy.example",
+    "conditions": [
+     {
+      "type": "Accepted",
+      "status": "True",
+      "reason": "Accepted"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "CertificatesReady",
+      "status": "True",
+      "reason": "AllCertificatesReady"
+     }
+    ],
+    "hostnameStatuses": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:43:57Z",
+        "message": "Hostname successfully claimed",
+        "observedGeneration": 1,
+        "reason": "Claimed",
+        "status": "True",
+        "type": "Available"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:43:57Z",
+        "message": "Using shared wildcard TLS certificate",
+        "observedGeneration": 1,
+        "reason": "CertificateIssued",
+        "status": "True",
+        "type": "CertificateReady"
+       }
+      ],
+      "hostname": "lb1.datumproxy.example"
+     }
+    ],
+    "hostnames": [
+     "lb1.datumproxy.example"
+    ]
+   }
+  },
+  {
+   "apiVersion": "networking.datumapis.com/v1alpha",
+   "kind": "HTTPProxy",
+   "metadata": {
+    "name": "demo-whoami",
+    "namespace": "default",
+    "uid": "ef03977c-360d-4c2e-bf45-6071c1998b14",
+    "labels": {
+     "compute.datumapis.com/workload-name": "demo-whoami",
+     "compute.datumapis.com/workload-uid": "3512bebc-40e5-488a-831e-8e79857cd7ae"
+    }
+   },
+   "spec": {
+    "rules": [
+     {
+      "backends": [
+       {
+        "networkService": {
+         "name": "demo-whoami",
+         "port": "http"
+        },
+        "weight": 1
+       }
+      ],
+      "matches": [
+       {
+        "path": {
+         "type": "PathPrefix",
+         "value": "/"
+        }
+       }
+      ],
+      "timeouts": {
+       "request": "1h"
+      }
+     }
+    ]
+   },
+   "status": {
+    "addresses": [
+     {
+      "type": "Hostname",
+      "value": "lb4.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v4.lb4.datumproxy.example"
+     },
+     {
+      "type": "Hostname",
+      "value": "v6.lb4.datumproxy.example"
+     }
+    ],
+    "canonicalHostname": "lb4.datumproxy.example",
+    "conditions": [
+     {
+      "type": "Accepted",
+      "status": "True",
+      "reason": "Accepted"
+     },
+     {
+      "type": "Programmed",
+      "status": "True",
+      "reason": "Programmed"
+     },
+     {
+      "type": "CertificatesReady",
+      "status": "True",
+      "reason": "AllCertificatesReady"
+     }
+    ],
+    "hostnameStatuses": [
+     {
+      "conditions": [
+       {
+        "lastTransitionTime": "2026-12-07T23:07:02Z",
+        "message": "Hostname successfully claimed",
+        "observedGeneration": 1,
+        "reason": "Claimed",
+        "status": "True",
+        "type": "Available"
+       },
+       {
+        "lastTransitionTime": "2026-12-07T23:07:02Z",
+        "message": "Using shared wildcard TLS certificate",
+        "observedGeneration": 1,
+        "reason": "CertificateIssued",
+        "status": "True",
+        "type": "CertificateReady"
+       }
+      ],
+      "hostname": "lb4.datumproxy.example"
+     }
+    ],
+    "hostnames": [
+     "lb4.datumproxy.example"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "InstanceType",
+   "metadata": {
+    "name": "datumcloud-d1-micro-1",
+    "uid": "04583615-6439-4ded-80d8-6ee2cc4e4784",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com",
+     "compute.datumapis.com/tier": "micro",
+     "services.miloapis.com/entitlement": "compute",
+     "services.miloapis.com/provisioned-resource": "instance-types",
+     "services.miloapis.com/service-name": "compute-datumapis-com"
+    }
+   },
+   "spec": {
+    "description": "Minimal resource tier for lightweight microservices and background tasks.",
+    "displayName": "Micro 1",
+    "lifecycle": {
+     "phase": "Active"
+    },
+    "resources": {
+     "cpu": "250m",
+     "memory": "512Mi"
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Valid"
+     }
+    ]
+   }
+  },
+  {
+   "apiVersion": "compute.datumapis.com/v1alpha",
+   "kind": "InstanceType",
+   "metadata": {
+    "name": "datumcloud-d1-standard-2",
+    "uid": "dbfc1956-70f1-438a-a033-930ad275be47",
+    "labels": {
+     "app.kubernetes.io/managed-by": "services.miloapis.com",
+     "compute.datumapis.com/tier": "standard",
+     "services.miloapis.com/entitlement": "compute",
+     "services.miloapis.com/provisioned-resource": "instance-types",
+     "services.miloapis.com/service-name": "compute-datumapis-com"
+    }
+   },
+   "spec": {
+    "description": "General purpose tier with balanced compute and memory.",
+    "displayName": "Standard 2",
+    "lifecycle": {
+     "phase": "Active"
+    },
+    "resources": {
+     "cpu": "1000m",
+     "memory": "2048Mi"
+    }
+   },
+   "status": {
+    "conditions": [
+     {
+      "type": "Ready",
+      "status": "True",
+      "reason": "Valid"
+     }
+    ]
+   }
+  }
+ ]
+}
