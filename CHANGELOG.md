@@ -7,6 +7,8 @@ The release workflow publishes the section matching the tag.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-08
+
 ### Added
 
 - `export`: print the networks, subnets, compute instances, NLB addresses,

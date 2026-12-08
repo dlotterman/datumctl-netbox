@@ -261,6 +261,7 @@ stderr. `-o json` and `-o yaml` are a stable contract identified by
   the services above (the Viewer role).
 - NetBox **4.5 or later**. The plugin relies on object ownership and v2 API
   tokens, both new in 4.5.
+  Tested with NetBox 4.5.10 and 4.7.6.
 
 ## Roadmap
 
